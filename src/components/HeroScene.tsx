@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useMemo } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useTexture } from "@react-three/drei";
 import * as THREE from "three";
 
@@ -83,11 +83,10 @@ function Scene() {
   });
 
   // Calculate viewport size to fill screen
-  const { viewport } = state => state;
-  // This is inside useFrame typically, but we can just use scale to fill
+  const { viewport } = useThree();
   
   return (
-    <mesh ref={meshRef} scale={[16, 9, 1]}>
+    <mesh ref={meshRef} scale={[viewport.width, viewport.height, 1]}>
       <planeGeometry args={[1, 1, 64, 64]} />
       <shaderMaterial
         ref={materialRef}
